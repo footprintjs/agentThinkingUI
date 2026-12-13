@@ -72,6 +72,7 @@
     "hero": "node docs/assets/gen-hero.mjs",
     "serve": "npm run build && python3 -m http.server",
     "perf": "node scripts/perf.mjs",
+    "check:recordings": "node scripts/check-recordings.mjs",
     "fixtures": "node scripts/gen-recording-fixture.mjs"
   },
   "peerDependencies": {
@@ -84,9 +85,11 @@
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.2",
     "@vitest/coverage-v8": "^4.1.8",
-    "agentfootprint": "^9.52.0",
+    "agentfootprint": "21.0.0-rc.0",
     "esbuild": "^0.28.0",
     "eslint": "^10.4.1",
+    "footprintjs": "14.11.0",
+    "foottrace": "3.3.1",
     "globals": "^17.6.0",
     "jsdom": "^29.1.1",
     "publint": "^0.3.0",

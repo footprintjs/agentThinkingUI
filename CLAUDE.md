@@ -125,8 +125,13 @@ name. CSS classes stay `.atui-swarm` / `swarm-*` (internal styling, not the API)
 agentfootprint (it is a devDependency, used only by
 `scripts/gen-recording-fixture.mjs`, which runs a REAL agent on the mock provider
 and freezes `test/fixtures/recording.*.json`). Regenerate with
-`npm run fixtures`; the script fails loudly if a mapped event family stopped
-appearing. Two rules the adapters keep: a fact the source did not record is left
+`npm run fixtures` only when intentionally replacing the archived recordings.
+For a compatibility check use `npm run check:recordings` on Node 22 or 24.
+It replays the archived 9.52.0 pair and a temporary pair from the pinned
+development producer. The generator uses a scripted provider and needs no key.
+Both pairs cover progress, skill routing, failure attribution, missing costs and
+multiple turns. The temporary copy is removed afterwards. Two rules the
+adapters keep: a fact the source did not record is left
 ABSENT (never zero-filled — see `Cost`), and a sentence the adapter wrote carries
 `brainSource: "framework"` so no view narrates it as the model's.
 
